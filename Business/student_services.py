@@ -21,6 +21,7 @@ class StudentsService:
         """
         Functie care apeleaza functia repo_remove_student pentru a sterge studentul cu ID-ul id din repo
         :param repo: lista de studenti
+        :param grades_repo: lista de asignari
         :param student_id: ID-ul unui student
         :return: None
         """
@@ -50,7 +51,7 @@ class StudentsService:
         student = repo.repo_search_students(student_id)
         return student
 
-    def add_random_students(self, repo : StudentsRepository, num : int):
+    def add_random_students(self, repo : StudentsRepository, num):
         if not isinstance(num, int) or num <= 0:
             raise ValueError("Numarul trebuie sa fie un numar natural stirct pozitiv")
 

@@ -88,6 +88,7 @@ class GradeRepository:
         for g in self.__grades_list:
             if g.student_id == id_s and g.lab_problem_num == lab_problem_num:
                 self.__grades_list.remove(g)
+                return
         raise ValueError("Asignarea nu exista")
 
     @property

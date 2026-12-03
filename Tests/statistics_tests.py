@@ -1,3 +1,5 @@
+import unittest
+
 from Business.statistics_service import StatisticsService
 from Domain.gradedto import GradeDTO
 from Domain.student import Student
@@ -5,7 +7,7 @@ from Repository.grades_list import GradeRepository
 from Repository.students_list import StudentsRepository
 
 
-class StatisticsTests:
+class StatisticsTests(unittest.TestCase):
     def test_sort_students_and_grades_by_name(self):
         """
         Functie care testeaza sort_students_and_grades_by_name
@@ -20,8 +22,8 @@ class StatisticsTests:
 
         result = StatisticsService().sort_students_and_grades_by_name(repo)
 
-        assert [student.id_student for student in result] == [1, 2, 3]
-        assert [student.id_student for student in repo.students] == [3, 2, 1]
+        self.assertEqual([student.id_student for student in result], [1, 2, 3])
+        self.assertEqual([student.id_student for student in repo.students], [3, 2, 1])
 
     def test_sort_students_by_grade(self):
         """
@@ -48,8 +50,8 @@ class StatisticsTests:
             repo, grades_repo, "lab1-p1"
         )
 
-        assert [student.id_student for student, _ in result] == [2, 1, 3, 4]
-        assert [grade.grade for _, grade in result] == [4.01, 4.0, 3.0, None]
+        self.assertEqual([student.id_student for student, _ in result], [2, 1, 3, 4])
+        self.assertEqual([grade.grade for _, grade in result], [4.01, 4.0, 3.0, None])
 
     def test_sort_students_by_grade_with_no_matching_assignments(self):
         """
@@ -89,11 +91,5 @@ class StatisticsTests:
             repo, grades_repo
         )
 
-        assert [student.id_student for student, _ in result] == [1, 3]
-        assert [average for _, average in result] == [4.5, 2.0]
-
-    def run_all_statistics_tests(self):
-        self.test_sort_students_and_grades_by_name()
-        self.test_sort_students_by_grade()
-        self.test_sort_students_by_grade_with_no_matching_assignments()
-        self.test_students_with_average_less_than_five()
+        self.assertEqual([student.id_student for student, _ in result], [1, 3])
+        self.assertEqual([average for _, average in result], [4.5, 2.0])

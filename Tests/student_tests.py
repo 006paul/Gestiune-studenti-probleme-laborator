@@ -94,6 +94,33 @@ class StudentsTests(unittest.TestCase):
         StudentsService().add_student(test_repo, 4, "Ion", 221)
         self.assertEqual(len(test_repo.students), 4)
 
+        with self.assertRaises(ValueError):
+            StudentsService().add_student(test_repo, 4, "Ion", 221)
+        with self.assertRaises(ValueError):
+            StudentsService().add_student(test_repo, -1, "Ion", 221)
+        with self.assertRaises(ValueError):
+            StudentsService().add_student(test_repo, 5, "    ", 221)
+        with self.assertRaises(ValueError):
+            StudentsService().add_student(test_repo, 6, "Ion", -5)
+
+    def test_add_student_black_box(self):
+        """
+        Functie care face black-box testing pentru add_student
+        :return: None
+        """
+        repo = StudentsRepository([])
+        service = StudentsService()
+
+        service.add_student(repo, 1, "Andrei", 216)
+
+        self.assertEqual(len(repo.students), 1)
+        self.assertEqual(repo.students[0].name, "Andrei")
+
+        with self.assertRaises(ValueError):
+            service.add_student(repo, 2, "", 216)
+
+        self.assertEqual(len(repo.students), 1)
+
     def test_remove_student(self):
         """
         Functie care testeaza remove_student
@@ -191,6 +218,7 @@ class StudentsTests(unittest.TestCase):
 
         with self.assertRaises(ValueError):
             StudentsService().add_random_students(test_repo, -1)
+        with self.assertRaises(ValueError):
             StudentsService().add_random_students(test_repo, "abc")
 
         StudentsService().add_random_students(test_repo, 10)
