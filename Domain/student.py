@@ -36,7 +36,7 @@ class Student:
         if not name or name.strip() == "":
             raise ValueError("Numele nu poate fi vid")
         elif not all(c.isalpha() or c.isspace() for c in name):
-            raise ValueError("Numele poate sa contina doar spatiu")
+            raise ValueError("Numele poate sa contina doar spatiu si litere")
         else:
             self.__name = name
 
@@ -66,10 +66,3 @@ class Student:
         :return:
         """
         return f"ID: {self.id_student} | Nume: {self.name} | Grupa: {self.group}"
-
-    def __repr__(self):
-        """
-        Functie folosita la afisarea datelor unui student in lista
-        :return:
-        """
-        pass

@@ -4,7 +4,9 @@ from Business.statistics_service import StatisticsService
 from Business.student_services import StudentsService
 from datetime import datetime
 
-from Domain.grade import Grade
+from Domain.gradedto import GradeDTO
+from Domain.grades import Grade
+from Domain.student import Student
 from Repository.grades_list import GradeRepository
 from Repository.students_list import StudentsRepository
 
@@ -37,7 +39,10 @@ class UI:
         :return: None
         """
         for grade in grade_repo.grades:
-            print(grade)
+            student = repo.repo_search_students(grade.student_id)
+            lab = lab_repo.repo_search_lab_problem(grade.lab_problem_num)
+            student_with_grade = Grade(student.id_student, student.name, student.group, lab.lab_num_problem_num, grade.grade)
+            print(student_with_grade)
 
     def ui_add_student(self, repo):
         """
@@ -201,8 +206,9 @@ class UI:
             for student in sorted_repo:
                 grade = grades_repo.repo_search_grade(student.id_student, problem)
                 if grade is not None and grade.lab_problem_num == problem:
-                    grade_str = f"{grade.grade}" if grade.grade is not None else "Nenotat"
-                    print(f"ID: {student.id_student} | Nume: {student.name} | Nota: {grade_str}")
+                    student_with_grade = Grade(student.id_student, student.name, student.group, grade.lab_problem_num,
+                                               grade.grade)
+                    print(student_with_grade)
         except ValueError as e:
             print(f"Eroare: \n{e}")
 
@@ -220,8 +226,8 @@ class UI:
                 return
             sorted_repo = StatisticsService().sort_students_by_grade(repo, grades_repo, problem)
             for student, grade in sorted_repo:
-                grade_str = f"{grade.grade}" if grade.grade is not None else "Nenotat"
-                print(f"ID: {student.id_student} | Nume: {student.name} | Nota: {grade_str}")
+                student_with_grade = Grade(student.id_student, student.name, student.group, grade.lab_problem_num, grade.grade)
+                print(student_with_grade)
         except ValueError as e:
             print(f"Eroare: \n{e}")
 
@@ -235,9 +241,30 @@ class UI:
         try:
             sorted_repo = StatisticsService().students_with_average_less_than_five(repo, grades_repo)
             for student, average in sorted_repo:
-                print(f"ID: {student.id_student} | Nume: {student.name} | Nota: {average}")
+                print(f"ID: {student.id_student} | Nume: {student.name} | Grupa: {student.group} | Media: {average}")
         except ValueError as e:
          print(f"Eroare: \n{e}")
+
+    def ui_remove_grades(self, repo, lab_repo, grades_repo):
+        """
+        Functie care intializeaza stergerea unei asignari
+        :param repo: lista de studenti
+        :param lab_repo: lista de probleme de laborator
+        :param grades_repo: lista de asignari
+        :return: None
+        """
+        try:
+            id = int(input("Dati id-ul studentului: ").strip())
+            lab_problem = input("Dati numarul problemei (labX-pY): ").strip().lower()
+            GradesService().remove_grade(repo, lab_repo, grades_repo, id, lab_problem)
+        except ValueError as e:
+            print(f"Eroare: \n{e}")
+
+    def ui_add_random_obj(self, repo, lab_repo, grades_repo):
+        num = int(input("Dati un numar naturla strict pozitiv (nr de obiecte pe care vreti sa le adaugati): "))
+        StudentsService().add_random_students(repo, num)
+        LabProblemService().add_random_problems(lab_repo, num)
+        GradesService().add_random_grades(repo, lab_repo, grades_repo, num)
 
     def ui_menu(self):
         """
@@ -245,6 +272,7 @@ class UI:
         :return: None
         """
         print("----------------------------------------------------- \n"
+              "0: Adauga n obiecte aleatorii in lista \n"
               "1: Afiseaza toti studentii \n"
               "2: Afiseaza toate problemele de laborator \n"
               "3: Adauga un student \n"
@@ -258,9 +286,10 @@ class UI:
               "11: Afiseaza toti studentii cu probleme asignate \n"
               "12: Asigneaza o problema de laborator unui student \n"
               "13: Noteza un student \n"
-              "14: Statistica: afiseaza studentii si notele lor in ordine alfabetica \n"
-              "15: Statistica: afiseaza studentii si notele lor in ordinea descrescatoare a notelor \n"
-              "16: Statistica: afiseaza studentii cu media sub 5 \n"
+              "14: Sterge o asignare \n"
+              "15: Statistica: afiseaza studentii si notele lor in ordine alfabetica \n"
+              "16: Statistica: afiseaza studentii si notele lor in ordinea descrescatoare a notelor \n"
+              "17: Statistica: afiseaza studentii cu media sub 5 \n"
               "exit: Opreste programul \n"
               "-----------------------------------------------------")
 
@@ -273,6 +302,7 @@ class UI:
         :return: none
         """
         student_commands = {
+            "0": lambda: self.ui_add_random_obj(repo, lab_repo, grades_repo),
             "1": lambda: self.ui_print_all_students(repo),
             "3": lambda: self.ui_add_student(repo),
             "4": lambda: self.ui_remove_student(repo, grades_repo),
@@ -290,11 +320,12 @@ class UI:
             "11" : lambda:  self.ui_print_grades_list(repo, lab_repo, grades_repo),
             "12" : lambda: self.ui_assign_problem(repo, lab_repo, grades_repo),
             "13" : lambda: self.ui_grade_assigned_problem(repo, lab_repo, grades_repo),
+            "14" : lambda: self.ui_remove_grades(repo, lab_repo, grades_repo),
         }
         statistics_commands = {
-            "14" : lambda: self.ui_sort_students_and_grades_by_name(repo, grades_repo),
-            "15": lambda: self.ui_sort_students_by_grade(repo, grades_repo),
-            "16": lambda: self.ui_sort_students_by_average(repo, grades_repo),
+            "15" : lambda: self.ui_sort_students_and_grades_by_name(repo, grades_repo),
+            "16": lambda: self.ui_sort_students_by_grade(repo, grades_repo),
+            "17": lambda: self.ui_sort_students_by_average(repo, grades_repo),
         }
         if command in student_commands:
             student_commands[command]()

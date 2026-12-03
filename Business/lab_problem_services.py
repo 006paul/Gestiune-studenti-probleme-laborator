@@ -1,3 +1,6 @@
+import random
+from datetime import date
+
 from Domain.lab_problem import LabProblem
 from Validations.lab_problem_validations import LabProblemValidations
 
@@ -51,3 +54,22 @@ class LabProblemService:
         """
         lab_problem = lab_repo.repo_search_lab_problem(lab_num_problem_num)
         return lab_problem
+
+    def add_random_problems(self, lab_repo, num):
+        if not isinstance(num, int) or num <= 0:
+            raise ValueError("Numarul trebuie sa fie un numar natural strict pozitiv")
+
+        problem_nums = []
+        for p in lab_repo.lab_problems:
+            problem_nums.append(p.lab_num_problem_num)
+
+        for i in range(num):
+            lab_p_num = f"lab{random.randint(1, 100)}-p{random.randint(1, 100)}"
+            while lab_p_num  in problem_nums:
+                lab_p_num = f"lab{random.randint(1, 100)}-p{random.randint(1, 100)}"
+            problem_nums.append(lab_p_num)
+            lab_p = LabProblem(lab_p_num,
+                           random.choice(["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"]),
+                           date(random.randint(2027, 2100), random.randint(1, 12), random.randint(1, 28)))
+            LabProblemValidations().validate_lab_problem(lab_p)
+            lab_repo.repo_add_lab_problem(lab_p)

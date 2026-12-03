@@ -1,7 +1,7 @@
-class Grade:
+class GradeDTO:
     def __init__(self, student_id : int, lab_problem_num: str, grade : float | int | None = None):
         """
-        Consructorul clasei Grade
+        Consructorul clasei GradeDTO
         :param student_id: id-ul studentului
         :param lab_problem_num: numarul problemei de laborator
         :param grade: nota
@@ -44,16 +44,20 @@ class Grade:
         return self.__grade
 
     @grade.setter
-    def grade(self, grade_float):
-        """
-        Setter pentru grade
-        :param grade_float: nota
-        :return: None
-        """
-        grade_float = float(grade_float)
-        if not (1.0 <= grade_float <= 10.0):
+    def grade(self, value):
+        if value is None:
+            self.__grade = None
+            return
+
+        try:
+            value = float(value)
+        except (TypeError, ValueError):
             raise ValueError("Nota trebuie sa fie un numar intre 1 si 10")
-        self.__grade = grade_float
+
+        if not 1 <= value <= 10:
+            raise ValueError("Nota trebuie sa fie un numar intre 1 si 10")
+
+        self.__grade = value
 
     def __str__(self):
         """

@@ -1,3 +1,4 @@
+import random
 from Domain.student import Student
 from Repository.students_list import StudentsRepository
 from Validations.student_validations import StudentValidations
@@ -48,3 +49,23 @@ class StudentsService:
         """
         student = repo.repo_search_students(student_id)
         return student
+
+    def add_random_students(self, repo : StudentsRepository, num : int):
+        if not isinstance(num, int) or num <= 0:
+            raise ValueError("Numarul trebuie sa fie un numar natural stirct pozitiv")
+
+        student_ids = []
+
+        for s in repo.students:
+            student_ids.append(s.id_student)
+
+        for i in range(num):
+            student_id = random.randint(0, 1000)
+            while student_id in student_ids:
+                student_id = random.randint(0, 1000)
+            student_ids.append(student_id)
+            student = Student(student_id, random.choice(["paul", "andrei", "vasile", "tudor"]), random.randint(1, 200))
+            StudentValidations().validate_student(student)
+            repo.repo_add_student(student)
+
+

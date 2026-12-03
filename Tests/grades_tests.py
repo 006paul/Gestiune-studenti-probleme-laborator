@@ -1,7 +1,7 @@
 from datetime import date
 
 from Business.grade_service import GradesService
-from Domain.grade import Grade
+from Domain.gradedto import GradeDTO
 from Domain.lab_problem import LabProblem
 from Domain.student import Student
 from Repository.grades_list import GradeRepository
@@ -16,7 +16,7 @@ class GradesTests:
         Functie care testeaza constructorul clasei grade si getters
         :return: None
         """
-        grade = Grade(1, "lab1-p1", 7)
+        grade = GradeDTO(1, "lab1-p1", 7)
         assert grade.student_id == 1
         assert grade.lab_problem_num == "lab1-p1"
         assert grade.grade == 7
@@ -26,7 +26,7 @@ class GradesTests:
         Functie care testeaza grade setters
         :return: None
         """
-        grade = Grade(1, "lab1-p1", 7)
+        grade = GradeDTO(1, "lab1-p1", 7)
         try:
             grade.grade = "abc"
             assert False
@@ -42,9 +42,9 @@ class GradesTests:
         Functie care testeaza GradeRepository
         :return: None
         """
-        test_grades_repo = GradeRepository([Grade(1, "lab1-p1", 7),
-                                            Grade(2, "lab1-p2", 8),
-                                            Grade(3, "lab1-p3", 5)])
+        test_grades_repo = GradeRepository([GradeDTO(1, "lab1-p1", 7),
+                                            GradeDTO(2, "lab1-p2", 8),
+                                            GradeDTO(3, "lab1-p3", 5)])
         assert len(test_grades_repo.grades) == 3
 
     def test_grade_validation(self):
@@ -52,7 +52,7 @@ class GradesTests:
         Functie care testeaza functia grade_validation
         :return: None
         """
-        grade = Grade(1, "lab1-p1", 7.0)
+        grade = GradeDTO(1, "lab1-p1", 7.0)
         try:
             GradeValidations().validate_grade(11)
             assert False
@@ -83,7 +83,7 @@ class GradesTests:
         student = Student(1, "paul", 216)
         lab_p1 = LabProblem("lab1-p1", "descriere", date(2028, 11, 17))
         lab_p2 = LabProblem("lab1-p2", "descriere", date(2028, 11, 17))
-        test_grade_repo = GradeRepository([Grade(1, "lab1-p1", 7)])
+        test_grade_repo = GradeRepository([GradeDTO(1, "lab1-p1", 7)])
         try:
             test_grade_repo.repo_grade_assigned_problem(student, lab_p1, 8)
             assert False
@@ -100,9 +100,9 @@ class GradesTests:
         Functie care testeaza repo_remove_student_grades
         :return: None
         """
-        test_grade_repo = GradeRepository([Grade(1, "lab1-p1", 7),
-                                           Grade(2, "lab1-p2", 8),
-                                           Grade(3, "lab1-p3", 5)])
+        test_grade_repo = GradeRepository([GradeDTO(1, "lab1-p1", 7),
+                                           GradeDTO(2, "lab1-p2", 8),
+                                           GradeDTO(3, "lab1-p3", 5)])
         test_grade_repo.repo_remove_student_grades(1)
         assert len(test_grade_repo.grades) == 2
 
@@ -111,9 +111,9 @@ class GradesTests:
         Functie care testeaza remove_lab_problem_grades
         :return: None
         """
-        test_grade_repo = GradeRepository([Grade(1, "lab1-p1", 7),
-                                           Grade(2, "lab1-p2", 8),
-                                           Grade(3, "lab1-p3", 5)])
+        test_grade_repo = GradeRepository([GradeDTO(1, "lab1-p1", 7),
+                                           GradeDTO(2, "lab1-p2", 8),
+                                           GradeDTO(3, "lab1-p3", 5)])
         test_grade_repo.repo_remove_lab_problem_grades("lab1-p1")
         assert len(test_grade_repo.grades) == 2
 
@@ -122,9 +122,9 @@ class GradesTests:
         Functie care testeaza repo_rename_problem_grades
         :return: None
         """
-        test_grade_repo = GradeRepository([Grade(1, "lab1-p1", 7),
-                                           Grade(2, "lab1-p2", 8),
-                                           Grade(3, "lab1-p3", 5)])
+        test_grade_repo = GradeRepository([GradeDTO(1, "lab1-p1", 7),
+                                           GradeDTO(2, "lab1-p2", 8),
+                                           GradeDTO(3, "lab1-p3", 5)])
         test_grade_repo.repo_rename_problem_grades("lab1-p1", "lab1-p5")
         assert test_grade_repo.grades[0].lab_problem_num == "lab1-p5"
 
@@ -159,8 +159,8 @@ class GradesTests:
 
         def test_repo_search_grade(self):
             grades_repo = GradeRepository([
-                Grade(1, "lab1-p1", 7),
-                Grade(1, "lab2-p1", 9),
+                GradeDTO(1, "lab1-p1", 7),
+                GradeDTO(1, "lab2-p1", 9),
             ])
 
             found_grade = grades_repo.repo_search_grade(1, "lab2-p1")

@@ -1,5 +1,5 @@
 from Business.statistics_service import StatisticsService
-from Domain.grade import Grade
+from Domain.gradedto import GradeDTO
 from Domain.student import Student
 from Repository.grades_list import GradeRepository
 from Repository.students_list import StudentsRepository
@@ -36,12 +36,12 @@ class StatisticsTests:
             Student(5, "Ioana", 216),
         ])
         grades_repo = GradeRepository([
-            Grade(1, "lab2-p1", 10),
-            Grade(1, "lab1-p1", 4.0),
-            Grade(2, "lab1-p1", 4.01),
-            Grade(3, "lab1-p1", 3.0),
-            Grade(4, "lab1-p1", None),
-            Grade(5, "lab2-p1", 9.0),
+            GradeDTO(1, "lab2-p1", 10),
+            GradeDTO(1, "lab1-p1", 4.0),
+            GradeDTO(2, "lab1-p1", 4.01),
+            GradeDTO(3, "lab1-p1", 3.0),
+            GradeDTO(4, "lab1-p1", None),
+            GradeDTO(5, "lab2-p1", 9.0),
         ])
 
         result = StatisticsService().sort_students_by_grade(
@@ -57,7 +57,7 @@ class StatisticsTests:
         :return: None
         """
         repo = StudentsRepository([Student(1, "Paul", 216)])
-        grades_repo = GradeRepository([Grade(1, "lab2-p1", 8.0)])
+        grades_repo = GradeRepository([GradeDTO(1, "lab2-p1", 8.0)])
 
         result = StatisticsService().sort_students_by_grade(
             repo, grades_repo, "lab1-p1"
@@ -77,12 +77,12 @@ class StatisticsTests:
             Student(4, "Ana", 216),
         ])
         grades_repo = GradeRepository([
-            Grade(1, "lab1-p1", 4.0),
-            Grade(1, "lab1-p2", 5.0),
-            Grade(2, "lab1-p1", 5.0),
-            Grade(2, "lab1-p2", None),
-            Grade(3, "lab1-p1", 2.0),
-            Grade(3, "lab1-p2", None),
+            GradeDTO(1, "lab1-p1", 4.0),
+            GradeDTO(1, "lab1-p2", 5.0),
+            GradeDTO(2, "lab1-p1", 5.0),
+            GradeDTO(2, "lab1-p2", None),
+            GradeDTO(3, "lab1-p1", 2.0),
+            GradeDTO(3, "lab1-p2", None),
         ])
 
         result = StatisticsService().students_with_average_less_than_five(

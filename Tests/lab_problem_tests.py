@@ -1,5 +1,5 @@
 from Business.lab_problem_services import LabProblemService
-from Domain.grade import Grade
+from Domain.gradedto import GradeDTO
 from Domain.lab_problem import LabProblem
 from datetime import date
 
@@ -87,8 +87,8 @@ class LabProblemTests:
                                                    LabProblem("lab2-p1", "Prima problema", date(2027, 12, 17)),
                                                    LabProblem("lab2-p3", "A treia problema", date(2028, 11, 17))])
         test_grades_repo = test_grades_repo = GradeRepository([
-            Grade(1, "lab1-p1", 9.5),
-            Grade(2, "lab1-p1", 8.0)
+            GradeDTO(1, "lab1-p1", 9.5),
+            GradeDTO(2, "lab1-p1", 8.0)
         ])
         LabProblemService().remove_lab_problem(test_lab_repo_list, test_grades_repo, "lab2-p3")
         assert len(test_lab_repo_list.lab_problems) == 2
@@ -125,8 +125,8 @@ class LabProblemTests:
                                                    LabProblem("lab2-p1", "Prima problema", date(2027, 12, 17)),
                                                    LabProblem("lab2-p3", "A treia problema", date(2028, 11, 17))])
         test_grades_repo = GradeRepository([
-            Grade(1, "lab1-p1", 9.5),
-            Grade(2, "lab1-p1", 8.0)])
+            GradeDTO(1, "lab1-p1", 9.5),
+            GradeDTO(2, "lab1-p1", 8.0)])
         LabProblemService().modify_lab_problem(test_lab_repo_list, test_grades_repo, "lab2-p3", "lab3-p2", "problema 2", date(2028, 11, 17))
         assert test_lab_repo_list.lab_problems[2].description == "problema 2"
 

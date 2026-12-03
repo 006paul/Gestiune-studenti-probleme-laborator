@@ -1,4 +1,4 @@
-from Domain.grade import Grade
+from Domain.gradedto import GradeDTO
 from Domain.lab_problem import LabProblem
 from Domain.student import Student
 
@@ -22,7 +22,7 @@ class GradeRepository:
         for g in self.__grades_list:
             if g.student_id == student.id_student and g.lab_problem_num == lab_problem.lab_num_problem_num:
                 raise ValueError("Studentul are deja problema asignata")
-        assigned_problem = Grade(student.id_student, lab_problem.lab_num_problem_num)
+        assigned_problem = GradeDTO(student.id_student, lab_problem.lab_num_problem_num)
         self.__grades_list.append(assigned_problem)
 
     def repo_grade_assigned_problem(self, student : Student, lab_problem : LabProblem, grade : float | int):
@@ -77,6 +77,19 @@ class GradeRepository:
             if g.student_id == id_s and g.lab_problem_num == lab_problem_num:
                 return g
         return None
+
+    def repo_remove_grade(self, id_s, lab_problem_num):
+        """
+        Functie care sterge o asignare
+        :param id_s: id-ul studentului caruia i se sterge asignarea
+        :param lab_problem_num: problema de laborator la care se sterge asignarea
+        :return: None
+        """
+        for g in self.__grades_list:
+            if g.student_id == id_s and g.lab_problem_num == lab_problem_num:
+                self.__grades_list.remove(g)
+        raise ValueError("Asignarea nu exista")
+
     @property
     def grades(self):
         """
