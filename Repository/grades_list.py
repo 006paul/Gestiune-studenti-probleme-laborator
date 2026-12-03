@@ -35,11 +35,8 @@ class GradeRepository:
         """
         for g in self.__grades_list:
             if g.student_id == student.id_student and g.lab_problem_num == lab_problem.lab_num_problem_num:
-                if g.grade is None:
-                    g.grade = grade
-                    return
-                else:
-                    raise ValueError("Studentul este notat deja la aceasta problema")
+                g.grade = grade
+                return
         raise ValueError("Studentul nu are aceasta problema asignata")
     def repo_remove_student_grades(self, student_id):
         """
