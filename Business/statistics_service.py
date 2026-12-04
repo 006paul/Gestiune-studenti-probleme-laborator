@@ -31,6 +31,12 @@ class StatisticsService:
         return students_with_grades
 
     def students_with_average_less_than_five(self, repo, grades_repo):
+        """
+        Functie care returneaza studentii cu media notelor sub cinci.
+        :param repo: repository-ul folosit
+        :param grades_repo: repository-ul notelor
+        :return: None
+        """
         students_with_average = []
 
         for student in repo.students:

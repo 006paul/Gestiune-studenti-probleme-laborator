@@ -52,6 +52,12 @@ class StudentsService:
         return student
 
     def add_random_students(self, repo : StudentsRepository, num):
+        """
+        Functie care adauga aleatoriu studenti in repository.
+        :param repo: repository-ul folosit
+        :param num: numarul de obiecte de adaugat
+        :return: None
+        """
         if not isinstance(num, int) or num <= 0:
             raise ValueError("Numarul trebuie sa fie un numar natural stirct pozitiv")
 

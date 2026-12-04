@@ -10,6 +10,10 @@ from Validations.lab_problem_validations import LabProblemValidations
 
 class LabProblemTests(unittest.TestCase):
     def setUp(self):
+        """
+        Functie care pregateste datele pentru test
+        :return: None
+        """
         self.test_lab_repo_list = LabProblemRepository([LabProblem("lab1-p2", "A doua problema", date(2027, 11, 17)),
                                                    LabProblem("lab2-p1", "Prima problema", date(2027, 12, 17)),
                                                    LabProblem("lab2-p3", "A treia problema", date(2028, 11, 17))])

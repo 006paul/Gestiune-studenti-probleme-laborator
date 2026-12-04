@@ -45,6 +45,11 @@ class GradeDTO:
 
     @grade.setter
     def grade(self, value):
+        """
+        Setter pentru grade
+        :param value: valoarea notei
+        :return: None
+        """
         if value is None:
             self.__grade = None
             return

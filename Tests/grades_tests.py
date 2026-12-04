@@ -16,6 +16,10 @@ from Validations.grade_validations import GradeValidations
 
 class GradesTests(unittest.TestCase):
     def setUp(self):
+        """
+        Functie care pregateste datele pentru test
+        :return: None
+        """
         self.test_grades_repo = GradeRepository([GradeDTO(1, "lab1-p1", None),
                                             GradeDTO(1, "lab1-p2", None),
                                             GradeDTO(3, "lab1-p3", 5)])

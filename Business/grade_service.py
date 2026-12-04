@@ -16,8 +16,8 @@ class GradesService:
         :param lab_problem: problema care se asigneaza
         :return: None
         """
-        student = StudentsRepository.repo_search_students(repo, student_id)
-        lab_p = LabProblemRepository.repo_search_lab_problem(lab_repo, lab_problem)
+        student = repo.repo_search_students(student_id)
+        lab_p = lab_repo.repo_search_lab_problem(lab_problem)
         grades_repo.repo_assign_problem(student, lab_p)
 
     def grade_assigned_problem(self, repo, lab_repo, grades_repo, student_id, lab_problem, grade):
@@ -31,8 +31,8 @@ class GradesService:
         :param grade: nota
         :return: None
         """
-        student = StudentsRepository.repo_search_students(repo, student_id)
-        lab_p = LabProblemRepository.repo_search_lab_problem(lab_repo, lab_problem)
+        student = repo.repo_search_students(student_id)
+        lab_p = lab_repo.repo_search_lab_problem(lab_problem)
         GradeValidations().validate_grade(grade)
         grades_repo.repo_grade_assigned_problem(student, lab_p, grade)
 
@@ -44,12 +44,20 @@ class GradesService:
         :param grades_repo: lista de asignari
         :return: None
         """
-        student = StudentsRepository.repo_search_students(repo, id)
-        lab_p = LabProblemRepository.repo_search_lab_problem(lab_repo, lab_problem)
+        student = repo.repo_search_students(id)
+        lab_p = lab_repo.repo_search_lab_problem(lab_problem)
         grades_repo.repo_remove_grade(student.id_student, lab_p.lab_num_problem_num)
 
 
     def add_random_grades(self, repo, lab_repo, grades_repo, num):
+        """
+        Functie care adauga aleatoriu asignari si note pentru studenti si probleme.
+        :param repo: repository-ul folosit
+        :param lab_repo: repository-ul problemelor
+        :param grades_repo: repository-ul notelor
+        :param num: numarul de obiecte de adaugat
+        :return: None
+        """
         if not isinstance(num, int) or num <= 0:
             raise ValueError("Numarul trebuie sa fie un numar natural strict pozitiv")
 

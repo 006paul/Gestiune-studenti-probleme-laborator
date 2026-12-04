@@ -56,6 +56,12 @@ class LabProblemService:
         return lab_problem
 
     def add_random_problems(self, lab_repo, num):
+        """
+        Functie care adauga aleatoriu probleme de laborator in repository.
+        :param lab_repo: repository-ul problemelor
+        :param num: numarul de obiecte de adaugat
+        :return: None
+        """
         if not isinstance(num, int) or num <= 0:
             raise ValueError("Numarul trebuie sa fie un numar natural strict pozitiv")
 

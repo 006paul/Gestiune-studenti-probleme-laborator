@@ -7,6 +7,9 @@ from datetime import datetime
 from Domain.gradedto import GradeDTO
 from Domain.grades import Grade
 from Domain.student import Student
+from FileRepository.grades_file_repo import GradesFileRepo
+from FileRepository.lab_problems_file_repo import LabProblemsFileRepo
+from FileRepository.students_file_repo import StudentsFileRepo
 from Repository.grades_list import GradeRepository
 from Repository.students_list import StudentsRepository
 
@@ -241,7 +244,7 @@ class UI:
         try:
             sorted_repo = StatisticsService().students_with_average_less_than_five(repo, grades_repo)
             for student, average in sorted_repo:
-                print(f"ID: {student.id_student} | Nume: {student.name} | Grupa: {student.group} | Media: {average}")
+                print(f"Nume: {student.name} | Media: {average}")
         except ValueError as e:
          print(f"Eroare: \n{e}")
 
@@ -261,10 +264,29 @@ class UI:
             print(f"Eroare: \n{e}")
 
     def ui_add_random_obj(self, repo, lab_repo, grades_repo):
+        """
+        Functie care citeste numarul si adauga obiecte generate aleatoriu.
+        :param repo: repository-ul folosit
+        :param lab_repo: repository-ul problemelor
+        :param grades_repo: repository-ul notelor
+        :return: None
+        """
         num = int(input("Dati un numar naturla strict pozitiv (nr de obiecte pe care vreti sa le adaugati): "))
         StudentsService().add_random_students(repo, num)
         LabProblemService().add_random_problems(lab_repo, num)
         GradesService().add_random_grades(repo, lab_repo, grades_repo, num)
+
+    def ui_save_data_to_file(self, repo, lab_repo, grades_repo):
+        """
+        Functie care salveaza studentii, problemele si notele in fisiere.
+        :param repo: repository-ul folosit
+        :param lab_repo: repository-ul problemelor
+        :param grades_repo: repository-ul notelor
+        :return: None
+        """
+        StudentsFileRepo("students.csv").repo_save_data_to_file(repo.students)
+        LabProblemsFileRepo("lab_problems.csv").repo_save_data_to_file(lab_repo.lab_problems)
+        GradesFileRepo("grades.csv").repo_save_data_to_file(grades_repo.grades)
 
     def ui_menu(self):
         """
@@ -290,6 +312,7 @@ class UI:
               "15: Statistica: afiseaza studentii si notele lor in ordine alfabetica \n"
               "16: Statistica: afiseaza studentii si notele lor in ordinea descrescatoare a notelor \n"
               "17: Statistica: afiseaza studentii cu media sub 5 \n"
+              "18: Salvati datele curente in fisier \n"
               "exit: Opreste programul \n"
               "-----------------------------------------------------")
 
@@ -299,6 +322,7 @@ class UI:
         :param command: str - comanda data de utilizator
         :param repo: lista de studenti
         :param lab_repo: lista de probleme de laborator
+        :param grades_repo: lista de probleme de laborator
         :return: none
         """
         student_commands = {
@@ -327,6 +351,9 @@ class UI:
             "16": lambda: self.ui_sort_students_by_grade(repo, grades_repo),
             "17": lambda: self.ui_sort_students_by_average(repo, grades_repo),
         }
+        file_commands = {
+            "18": lambda: self.ui_save_data_to_file(repo, lab_repo, grades_repo)
+        }
         if command in student_commands:
             student_commands[command]()
         elif command in problem_commands:
@@ -335,6 +362,8 @@ class UI:
             assignment_commands[command]()
         elif command in statistics_commands:
             statistics_commands[command]()
+        elif command in file_commands:
+            file_commands[command]()
         else:
             print("Comanda invalida")
 
