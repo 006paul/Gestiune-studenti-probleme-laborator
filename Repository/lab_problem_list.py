@@ -60,13 +60,17 @@ class LabProblemRepository:
                 return
         raise ValueError("Problema nu exista")
 
-    def repo_search_lab_problem(self, lab_num_problem_num):
+    def repo_search_lab_problem(self, lab_num_problem_num, index=0):
         """
         Functie care cauta o problema de laborator
         :param lab_num_problem_num: numarul problemei cautate
         :return: lab_problem
         """
-        for p in self.__lab_problem_list:
-            if p.lab_num_problem_num == lab_num_problem_num:
-                return p
-        raise ValueError("Problema nu exista")
+        if index == len(self.__lab_problem_list):
+            raise ValueError("Problema nu exista")
+
+        problem = self.__lab_problem_list[index]
+        if problem.lab_num_problem_num == lab_num_problem_num:
+            return problem
+
+        return self.repo_search_lab_problem(lab_num_problem_num, index + 1)

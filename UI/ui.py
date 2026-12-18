@@ -248,6 +248,13 @@ class UI:
         except ValueError as e:
          print(f"Eroare: \n{e}")
 
+    def ui_sort_students_by_average_greater_than_five(self, repo, grades_repo):
+        try:
+            sorted_repo = StatisticsService().students_with_average_greater_than_five(repo, grades_repo)
+            for student, average in sorted_repo:
+                print(f"Nume: {student.name} | Media: {average}")
+        except ValueError as e:
+            print(f"Eroare: \n{e}")
     def ui_remove_grades(self, repo, lab_repo, grades_repo):
         """
         Functie care intializeaza stergerea unei asignari
@@ -312,7 +319,8 @@ class UI:
               "15: Statistica: afiseaza studentii si notele lor in ordine alfabetica \n"
               "16: Statistica: afiseaza studentii si notele lor in ordinea descrescatoare a notelor \n"
               "17: Statistica: afiseaza studentii cu media sub 5 \n"
-              "18: Salvati datele curente in fisier \n"
+              "18: Statistica: afiseaza studentii cu media peste 5 \n"
+              "19: Salvati datele curente in fisier \n"
               "exit: Opreste programul \n"
               "-----------------------------------------------------")
 
@@ -350,9 +358,10 @@ class UI:
             "15" : lambda: self.ui_sort_students_and_grades_by_name(repo, grades_repo),
             "16": lambda: self.ui_sort_students_by_grade(repo, grades_repo),
             "17": lambda: self.ui_sort_students_by_average(repo, grades_repo),
+            "18": lambda: self.ui_sort_students_by_average_greater_than_five(repo, grades_repo),
         }
         file_commands = {
-            "18": lambda: self.ui_save_data_to_file(repo, lab_repo, grades_repo)
+            "19": lambda: self.ui_save_data_to_file(repo, lab_repo, grades_repo)
         }
         if command in student_commands:
             student_commands[command]()

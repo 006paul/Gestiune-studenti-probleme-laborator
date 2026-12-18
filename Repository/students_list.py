@@ -53,13 +53,17 @@ class StudentsRepository:
                 return
         raise ValueError("Studentul nu exista")
 
-    def repo_search_students(self, student_id):
+    def repo_search_students(self, student_id, index=0):
         """
         Functie care cauda un student
         :param student_id: id-ul studentului cautat
         :return: None
         """
-        for s in self.__students_list:
-            if s.id_student == student_id:
-                return s
-        raise ValueError("Studentul nu exista")
+        if index == len(self.__students_list):
+            raise ValueError("Studentul nu exista")
+
+        student = self.__students_list[index]
+        if student.id_student == student_id:
+            return student
+
+        return self.repo_search_students(student_id, index + 1)
