@@ -1,4 +1,4 @@
-from Business.sorting import generic_sort
+from Business.sorting_utils import generic_sort
 
 
 class StatisticsService:

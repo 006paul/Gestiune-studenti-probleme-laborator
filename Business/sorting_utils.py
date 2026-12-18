@@ -1,8 +1,9 @@
-def generic_sort(items, algorithm, key=None, reverse=False, cmp=None):
+def generic_sort(items, algorithm, key=None, reverse=False):
     """Returneaza o copie sortata folosind insertion sort sau comb sort
+    :param items: lista de elemente care trebuie sortate
+    :param algorithm: algoritmul de sortare: insertion, comb
     :param key: extrage valoarea comparata
     :param reverse: True: inverseaza ordinea rezultatului
-    :param cmp: este o functie optionala care compara doua valori extrase si intoarce un numar negativ, zero sau pozitiv
     """
     result = list(items)
     key = key or (lambda item: item)
@@ -10,12 +11,7 @@ def generic_sort(items, algorithm, key=None, reverse=False, cmp=None):
     def compare(first, second):
         first_value = key(first)
         second_value = key(second)
-
-        if cmp is not None:
-            comparison = cmp(first_value, second_value)
-        else:
-            comparison = (first_value > second_value) - (first_value < second_value)
-
+        comparison = (first_value > second_value) - (first_value < second_value)
         comparison = (comparison > 0) - (comparison < 0)
         return -comparison if reverse else comparison
 
